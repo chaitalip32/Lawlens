@@ -9,6 +9,7 @@ const authRoutes = require('./routes/auth');
 const otpRoutes = require('./routes/otp');
 const firRoutes = require('./routes/fir');
 const lockerRoutes = require('./routes/locker');
+const path = require('path');
 dotenv.config();
 
 const app = express();
@@ -20,6 +21,7 @@ app.use('/api/fir', require('./routes/fir'));
 app.use('/api/locker',lockerRoutes);
 app.use('/api/locker', lockerRoutes);
 app.use('/uploads', express.static('uploads'));
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 mongoose.connect(process.env.MONGO_URI, {
   useNewUrlParser: true,
