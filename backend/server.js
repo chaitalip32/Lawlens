@@ -10,6 +10,7 @@ const otpRoutes = require('./routes/otp');
 const firRoutes = require('./routes/fir');
 const lockerRoutes = require('./routes/locker');
 const path = require('path');
+const legalSuggestRoute = require('./routes/legalSuggest');
 dotenv.config();
 
 const app = express();
@@ -22,6 +23,7 @@ app.use('/api/locker',lockerRoutes);
 app.use('/api/locker', lockerRoutes);
 app.use('/uploads', express.static('uploads'));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+app.use('/api/legal-suggest', legalSuggestRoute);
 
 mongoose.connect(process.env.MONGO_URI, {
   useNewUrlParser: true,
