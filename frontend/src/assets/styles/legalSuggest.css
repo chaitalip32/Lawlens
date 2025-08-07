@@ -1,0 +1,71 @@
+/* File: src/assets/styles/legalSuggest.css */
+.legal-container {
+  padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.legal-form textarea {
+  width: 100%;
+  height: 150px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  resize: vertical;
+}
+
+.legal-form button {
+  background-color: #2d6cdf;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.legal-form button:hover {
+  background-color: #1c50b0;
+}
+
+.legal-result {
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-top: 1.5rem;
+}
+
+.legal-result h3 {
+  margin-bottom: 0.5rem;
+}
+
+.legal-result ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.legal-result a {
+  color: #2d6cdf;
+}
+
+.error {
+  color: red;
+}
+
+.file-fir-btn {
+  margin-top: 1rem;
+  background-color: #e74c3c;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.file-fir-btn:hover {
+  background-color: #c0392b;
+}

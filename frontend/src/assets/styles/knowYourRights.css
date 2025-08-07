@@ -1,0 +1,47 @@
+.rights-container {
+  max-width: 900px;
+  margin: auto;
+  padding: 2rem;
+}
+
+.rights-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.rights-header h2 {
+  font-size: 2rem;
+}
+
+.rights-header button {
+  padding: 0.5rem 1rem;
+  background-color: #004aad;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cards-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.right-card {
+  background-color: #f2f7ff;
+  border-left: 6px solid #004aad;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.08);
+}
+
+.faq-section {
+  margin-top: 3rem;
+}
+
+.faq-item {
+  margin-bottom: 1.5rem;
+}

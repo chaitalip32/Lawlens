@@ -1,0 +1,46 @@
+// App.jsx (Main Routing Setup)
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Home from './pages/Home';
+import Login from './auth/Login';
+import Register from './auth/Register';
+import FirFiling from './pages/FirFiling';
+import FIRSuccess from './pages/FIRSuccess';
+import TrackFIRStatus from './pages/TrackFIRStatus';
+import DigitalLocker from './pages/DigitalLocker';
+import MyLocker from './pages/MyLocker';
+import MyFIRs from './pages/MyFIRs';
+import LegalSuggest from './pages/LegalSuggest';
+import KnowYourRights from './pages/KnowYourRights';
+import NearbyStations from './pages/NearbyStations';
+
+function App() {
+  const handleLogin = () => {
+    window.location.href = '/'; // redirect to homepage
+  };
+
+  const handleRegister = () => {
+    window.location.href = '/login'; // after register, go to login
+  };
+
+  return (
+    <Router>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login onLogin={handleLogin} />} />
+        <Route path="/register" element={<Register onRegister={handleRegister} />} />
+        <Route path="/fir-filing" element={<FirFiling />} />
+        <Route path="/fir-success" element={<FIRSuccess />} />
+        <Route path="/track-fir" element={<TrackFIRStatus />} />
+        <Route path="/digital-locker" element={<DigitalLocker />} />
+        <Route path="/my-firs" element={<MyFIRs />} />
+        <Route path="/my-locker" element={<MyLocker />} />
+        <Route path="/legal-suggest" element={<LegalSuggest />} />
+        <Route path="/know-your-rights" element={<KnowYourRights />} />
+        <Route path="/nearby-stations" element={<NearbyStations />} />
+      </Routes>
+    </Router>
+  );
+}
+
+export default App;
