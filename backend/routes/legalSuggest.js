@@ -1,53 +1,82 @@
-// backend/index.js
 const express = require('express');
-const cors = require('cors');
-const bodyParser = require('body-parser');
-const { exec } = require('child_process');
+const router = express.Router();
+const axios = require('axios');
 
-const app = express();
-app.use(cors());
-app.use(bodyParser.json());
+const LLAMA_API_KEY = process.env.LLAMA_API_KEY;
+const LLAMA_API_URL = process.env.LLAMA_API_URL;
 
-app.post('/api/legal-suggest', async (req, res) => {
+router.post('/legal-suggest', async (req, res) => {
   const { text } = req.body;
 
   const prompt = `
-You are a legal assistant. A user describes an incident in plain language. Suggest applicable Indian laws:
+You are a top-tier AI legal assistant trained extensively in Indian Penal Code (IPC), CrPC, and Indian case law.
 
-Incident: "${text}"
+Task:
+1. Analyze the following user-described incident:
+   "${text}"
 
-Return this in JSON format:
+2. If relevant, suggest:
+   - Applicable IPC/CrPC sections
+   - Penalties as per Indian law
+   - Cognizable or non-cognizable classification
+   - Supporting evidence the user should gather to file a case (e.g., documents, CCTV, witness)
+   - Clear message: If this qualifies for an FIR, recommend the user file it.
+
+3. If the prompt is unrelated to law or doesn’t describe a legal incident, respond with:
 {
-  "sections": [ "Section Name - Description" ],
-  "penalty": "Penalty details",
-  "classification": "Cognizable / Non-cognizable",
-  "links": [ { "title": "Title of case or resource", "url": "https://example.com" } ]
+  "error": "The input doesn't seem to describe a recognizable legal incident. Please try rephrasing your issue with more specific details."
+}
+
+Return only JSON in this format:
+
+{
+  "sections": [ "Section 354 - Assault on Woman", ... ],
+  "penalty": "Up to 5 years imprisonment or fine",
+  "classification": "Cognizable",
+  "evidence": [ "Victim statement", "CCTV footage", "Medical report" ],
+  "links": [
+    { "title": "Section 354 IPC Explanation", "url": "https://indiankanoon.org/doc/12345678/" }
+  ],
+  "suggestFIR": true
 }
 `;
 
   try {
-    const ollamaCmd = `ollama run mistral -p ${JSON.stringify(prompt)}`;
-    exec(ollamaCmd, (error, stdout, stderr) => {
-      if (error) {
-        console.error(error);
-        return res.json({ error: 'Failed to generate suggestions' });
-      }
-      try {
-        const jsonStart = stdout.indexOf('{');
-        const jsonString = stdout.slice(jsonStart).trim();
-        const data = JSON.parse(jsonString);
-        res.json(data);
-      } catch (e) {
-        console.error('Parsing error:', e);
-        res.json({ error: 'Invalid response from model' });
+    const response = await axios.post(LLAMA_API_URL, {
+      model: 'llama3-70b-8192',
+      messages: [
+        { role: 'system', content: 'You are an expert legal assistant for Indian criminal law.' },
+        { role: 'user', content: prompt }
+      ],
+      temperature: 0.3,
+      max_tokens: 1000
+    }, {
+      headers: {
+        'Authorization': `Bearer ${LLAMA_API_KEY}`,
+        'Content-Type': 'application/json'
       }
     });
+
+    const content = response.data.choices[0].message.content;
+
+    // Try to parse JSON
+    let parsed;
+    try {
+      parsed = JSON.parse(content);
+    } catch (e) {
+      return res.status(500).json({ error: 'AI returned invalid format. Please rephrase your incident.' });
+    }
+
+    // Handle user error
+    if (parsed.error) {
+      return res.status(400).json({ error: parsed.error });
+    }
+
+    res.json(parsed);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: 'Server error' });
+    console.error('Llama API Error:', err.response?.data || err.message);
+    res.status(500).json({ error: 'Your input may not be legally valid or relevant. Please recheck and try again with a valid legal scenario.' });
   }
 });
 
-app.listen(5000, () => {
-  console.log('Server running on http://localhost:5000');
-});
+module.exports = router;
