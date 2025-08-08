@@ -16,6 +16,8 @@ import MyFIRs from "./pages/MyFIRs";
 import LegalSuggest from "./pages/LegalSuggest";
 import KnowYourRights from "./pages/KnowYourRights";
 import NearbyPoliceStations from "./components/NearbyPoliceStations";
+import AdminDashboard from "./pages/AdminDashboard";
+import PoliceDashboard from "./pages/PoliceDashboard";
 
 function App() {
 	const handleLogin = () => {
@@ -45,6 +47,8 @@ function App() {
 					<Route path="/legal-suggest" element={<LegalSuggest />} />
 					<Route path="/know-your-rights" element={<KnowYourRights />} />
 					<Route path="/nearby-police" element={<NearbyPoliceStations />} />
+					<Route path="/admin-dashboard" element={<AdminDashboard />} />
+					<Route path="/police-dashboard" element={<PoliceDashboard />} />
 				</Routes>
 			</Layout>
 		</Router>

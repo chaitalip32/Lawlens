@@ -14,12 +14,16 @@ const legalSuggest = require('./routes/legalSuggest');
 const app = express();
 
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: 'http://localhost:3000', // exact frontend URL
+  credentials: true               // allow cookies/credentials
+}));
+
 app.use(express.json());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Routes
-app.use('/api', authRoutes);
+app.use('/api/auth', authRoutes);
 app.use('/api/otp', otpRoutes);
 app.use('/api/fir', firRoutes);
 app.use('/api/locker', lockerRoutes);
