@@ -12,7 +12,7 @@ import MyLocker from './pages/MyLocker';
 import MyFIRs from './pages/MyFIRs';
 import LegalSuggest from './pages/LegalSuggest';
 import KnowYourRights from './pages/KnowYourRights';
-import NearbyStations from './pages/NearbyStations';
+import NearbyPoliceStations from './components/NearbyPoliceStations';
 
 function App() {
   const handleLogin = () => {
@@ -37,7 +37,7 @@ function App() {
         <Route path="/my-locker" element={<MyLocker />} />
         <Route path="/legal-suggest" element={<LegalSuggest />} />
         <Route path="/know-your-rights" element={<KnowYourRights />} />
-        <Route path="/nearby-stations" element={<NearbyStations />} />
+        <Route path="/nearby-police" element={<NearbyPoliceStations />} />
       </Routes>
     </Router>
   );

@@ -33,7 +33,7 @@ const FeatureCard = ({ title, description }) => {
 		} else if (title === "Know Your Rights") {
 			navigate("/know-your-rights");
 		} else if (title === "Nearby Police Station") {
-			navigate("/nearby-stations");
+			navigate("/nearby-police");
 		}
 	};
 
