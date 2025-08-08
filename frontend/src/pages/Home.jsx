@@ -1,5 +1,4 @@
 import React from 'react';
-import Layout from '../components/Layout';
 import FeatureCard from '../components/FeatureCard';
 import '../assets/styles/home.css';
 
@@ -16,7 +15,6 @@ const features = [
 
 const Home = () => {
   return (
-    <Layout>
       <main className="main-content">
         <section className="hero">
           <h1>Welcome to LawLens</h1>
@@ -29,7 +27,6 @@ const Home = () => {
           ))}
         </section>
       </main>
-    </Layout>
   );
 };
 

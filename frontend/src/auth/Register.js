@@ -3,7 +3,6 @@ import axios from 'axios';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import './Register.css';
-import Layout from '../components/Layout';
 
 const Register = ({ onRegister }) => {
   const [email, setEmail] = useState('');
@@ -39,7 +38,6 @@ const Register = ({ onRegister }) => {
   };
 
   return (
-    <Layout>
       <div className="auth-container">
         <h2>Register</h2>
         {error && <div className="auth-error">{error}</div>}
@@ -71,7 +69,6 @@ const Register = ({ onRegister }) => {
           <button type="submit">Sign Up</button>
         </form>
       </div>
-    </Layout>
   );
 };
 

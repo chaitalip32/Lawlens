@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import '../assets/styles/header.css';
 import { FaUserCircle } from 'react-icons/fa';
+import GoogleTranslate from './GoogleTranslate';
 
 const Header = () => {
   const isLoggedIn = sessionStorage.getItem('isLoggedIn') === 'true';
@@ -19,6 +20,7 @@ const Header = () => {
     <header className="site-header">
       <nav className="navbar">
         <Link to="/" className="nav-brand">LawLens</Link>
+        <GoogleTranslate /> {/* This will show only one dropdown */}
 
         <ul className="nav-links">
           <li><Link to="/">Home</Link></li>

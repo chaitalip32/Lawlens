@@ -91,3 +91,10 @@
   cursor: pointer;
   border-radius: 5px;
 }
+
+#google_translate_element select {
+  padding: 4px 6px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}

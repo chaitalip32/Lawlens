@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import Layout from '../components/Layout';
 import axios from 'axios';
 import '../assets/styles/fir.css';
 import '../assets/styles/firStatusTracking.css';
@@ -34,7 +33,6 @@ const TrackFIRStatus = () => {
   };
 
   return (
-    <Layout>
       <div className="fir-track-wrapper">
         <div className="fir-form-container">
           <h2>Track FIR Status</h2>
@@ -71,7 +69,6 @@ const TrackFIRStatus = () => {
           )}
         </div>
       </div>
-    </Layout>
   );
 };
 

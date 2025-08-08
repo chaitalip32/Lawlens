@@ -1,7 +1,6 @@
 /** @format */
 
 import React, { useState } from "react";
-import Layout from "../components/Layout";
 import "../assets/styles/knowYourRights.css";
 
 const rightsCards = [
@@ -57,7 +56,6 @@ const KnowYourRights = () => {
 	const toggleLang = () => setLang(lang === "en" ? "hi" : "en");
 
 	return (
-		<Layout>
 			<div className="rights-container">
 				<div className="rights-header">
 					<h2>{lang === "en" ? "Know Your Rights" : "अपने अधिकार जानें"}</h2>
@@ -95,7 +93,6 @@ const KnowYourRights = () => {
 					))}
 				</section>
 			</div>
-		</Layout>
 	);
 };
 

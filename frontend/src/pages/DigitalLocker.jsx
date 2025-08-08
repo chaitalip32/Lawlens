@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import Layout from '../components/Layout';
 import '../assets/styles/digitalLocker.css';
 
 const DigitalLocker = () => {
@@ -41,7 +40,6 @@ const DigitalLocker = () => {
   };
 
   return (
-    <Layout>
       <div className="locker-container">
         <h2>Digital Evidence Locker</h2>
 
@@ -91,7 +89,6 @@ const DigitalLocker = () => {
           </div>
         )}
       </div>
-    </Layout>
   );
 };
 

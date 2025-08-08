@@ -1,7 +1,6 @@
 // File: src/pages/LegalSuggest.jsx
 import React, { useState } from 'react';
 import axios from 'axios';
-import Layout from '../components/Layout';
 import { useNavigate } from 'react-router-dom';
 import '../assets/styles/legalSuggest.css';
 
@@ -34,7 +33,6 @@ const LegalSuggest = () => {
   };
 
   return (
-    <Layout>
       <div className="legal-container">
         <h2>Legal Section Suggestion</h2>
 
@@ -98,7 +96,6 @@ const LegalSuggest = () => {
           </div>
         )}
       </div>
-    </Layout>
   );
 };
 

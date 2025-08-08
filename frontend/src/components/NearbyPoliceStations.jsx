@@ -8,7 +8,6 @@ import L from "leaflet";
 import * as turf from "@turf/turf";
 import axios from "axios";
 import StationCard from "./StationCard";
-import Layout from "./Layout";
 
 // Fix Leaflet marker icon issue in React
 delete L.Icon.Default.prototype._getIconUrl;
@@ -126,7 +125,6 @@ const NearbyPoliceStations = () => {
 	}, []);
 
 	return (
-        <Layout>
 		<div className="nearby-container">
 			<h2>Nearby Police Stations</h2>
 
@@ -178,7 +176,6 @@ const NearbyPoliceStations = () => {
 				</p>
 			)}
 		</div>
-        </Layout>
 	);
 };
 

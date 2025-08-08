@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import Layout from '../components/Layout';
 import '../assets/styles/fir.css';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
@@ -75,7 +74,6 @@ const FirFiling = () => {
   };
 
   return (
-    <Layout>
       <div className="fir-form-container">
         <h2>FIR Filing Form</h2>
 
@@ -118,7 +116,6 @@ const FirFiling = () => {
           <button type="submit" disabled={!otpVerified}>Submit FIR</button>
         </form>
       </div>
-    </Layout>
   );
 };
 

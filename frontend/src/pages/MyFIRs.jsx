@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import Layout from '../components/Layout';
 
 const MyFIRs = () => {
   const [firs, setFirs] = useState([]);
@@ -15,7 +14,6 @@ const MyFIRs = () => {
   }, [email]);
 
   return (
-    <Layout>
       <div className="fir-form-container">
         <h2>My Submitted FIRs</h2>
         {firs.length === 0 ? (
@@ -32,7 +30,6 @@ const MyFIRs = () => {
           ))
         )}
       </div>
-    </Layout>
   );
 };
 

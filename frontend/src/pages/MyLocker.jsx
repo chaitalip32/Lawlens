@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import Layout from '../components/Layout';
 // import '../assets/styles/myLocker.css'; // Make sure this exists
 
 const MyLocker = () => {
@@ -16,7 +15,6 @@ const MyLocker = () => {
   }, [userId]);
 
   return (
-    <Layout>
       <div className="fir-form-container">
         <h2>My Documents</h2>
         {files.length === 0 ? (
@@ -43,7 +41,6 @@ const MyLocker = () => {
           </div>
         )}
       </div>
-    </Layout>
   );
 };
 

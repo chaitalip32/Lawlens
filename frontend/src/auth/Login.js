@@ -3,7 +3,6 @@ import axios from 'axios';
 import { Link } from 'react-router-dom';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import './Login.css';
-import Layout from '../components/Layout';
 
 const Login = ({ onLogin }) => {
   const [email, setEmail] = useState('');
@@ -30,7 +29,6 @@ const Login = ({ onLogin }) => {
   };
 
   return (
-    <Layout>
       <div className="auth-container">
         <h2>Login</h2>
         {error && <div className="auth-error">{error}</div>}
@@ -69,7 +67,6 @@ const Login = ({ onLogin }) => {
           </p>
         </div>
       </div>
-    </Layout>
   );
 };
 
