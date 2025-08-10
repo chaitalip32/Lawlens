@@ -4,14 +4,10 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 const path = require('path');
-
 const authRoutes = require('./routes/auth');
-const otpRoutes = require('./routes/otp');
-const firRoutes = require('./routes/fir');
-const stationsRoutes = require("./routes/stations");
-const geocodeRoutes = require("./routes/geocode");
 const lockerRoutes = require('./routes/locker');
 const legalSuggest = require('./routes/legalSuggest');
+const stationRoutes = require("./routes/stationRoutes");
 
 const app = express();
 
@@ -27,13 +23,9 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Routes
 app.use('/api/auth', authRoutes);
-app.use('/api/otp', otpRoutes);
-app.use('/api/fir', firRoutes);
 app.use('/api/locker', lockerRoutes);
-app.use("/api/stations", stationsRoutes);
-app.use("/api/geocode", geocodeRoutes);
 app.use('/api', legalSuggest);
-
+app.use("/api/stations", stationRoutes);
 // MongoDB
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB connected"))

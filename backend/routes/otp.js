@@ -7,20 +7,22 @@ function generateOTP() {
   return Math.floor(100000 + Math.random() * 900000).toString();
 }
 
+// Send OTP
 router.post("/send", async (req, res) => {
-  const { email } = req.body;
+  const { email /*, assignedStation */ } = req.body;
   if (!email) return res.status(400).json({ message: "Email is required" });
 
   try {
-    // Generate OTP
     const otpCode = generateOTP();
 
-    // Save OTP in DB (remove any existing OTP for this email)
+    // Remove existing OTPs for this email
     await OTP.deleteMany({ email });
+
+    // Save new OTP
     const otp = new OTP({ email, otp: otpCode });
     await otp.save();
 
-    // Send email
+    // Send OTP email
     await sendEmail(
       email,
       "Your OTP for FIR Submission",
@@ -34,16 +36,19 @@ router.post("/send", async (req, res) => {
   }
 });
 
+// Verify OTP
 router.post("/verify", async (req, res) => {
+  console.log("Verify OTP req.body:", req.body); // Add this log
   const { email, otp } = req.body;
-  if (!email || !otp)
+  if (!email || !otp) {
     return res.status(400).json({ message: "Email and OTP are required" });
+  }
 
   try {
     const record = await OTP.findOne({ email, otp });
     if (!record) return res.status(400).json({ message: "Invalid or expired OTP." });
 
-    // OTP verified, remove record to prevent reuse
+    // OTP verified — remove to prevent reuse
     await OTP.deleteMany({ email });
 
     res.json({ message: "OTP verified successfully." });

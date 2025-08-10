@@ -58,7 +58,7 @@ const Login = () => {
       sessionStorage.setItem('userName', res.data.user.fullName);
 
       // Redirect based on role
-      if (res.data.user.role === 'Admin') navigate('/admin-dashboard');
+      if (res.data.user.role === 'Admin') navigate('/admin/');
       else if (res.data.user.role === 'Police') navigate('/police-dashboard');
       else navigate('/');
 

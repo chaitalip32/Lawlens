@@ -1,14 +1,17 @@
 /** @format */
 
-// App.jsx (Main Routing Setup)
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
+// Layouts
 import Layout from "./components/Layout";
+import AdminLayout from "./pages/Admin/layouts/AdminLayout";
+
+// User Pages
 import Home from "./pages/Home";
 import Login from "./auth/Login";
 import Register from "./auth/Register";
-// import FirFiling from "./pages/FirFiling";
-import FormWizard from "./components/FormWizard";
+import FirFiling from "./pages/FirFiling";
 import FIRSuccess from "./pages/FIRSuccess";
 import TrackFIRStatus from "./pages/TrackFIRStatus";
 import DigitalLocker from "./pages/DigitalLocker";
@@ -17,42 +20,132 @@ import MyFIRs from "./pages/MyFIRs";
 import LegalSuggest from "./pages/LegalSuggest";
 import KnowYourRights from "./pages/KnowYourRights";
 import NearbyPoliceStations from "./components/NearbyPoliceStations";
-import AdminDashboard from "./pages/AdminDashboard";
+// Police Pages
 import PoliceDashboard from "./pages/PoliceDashboard";
 
+//Admin
+import AddStation from "./pages/Admin/pages/AddStation";
+import ManageStations from "./pages/Admin/pages/ManageStations";
+import EditStation from "./pages/Admin/pages/EditStation";
 function App() {
 	const handleLogin = () => {
-		window.location.href = "/"; // redirect to homepage
+		window.location.href = "/";
 	};
 
 	const handleRegister = () => {
-		window.location.href = "/login"; // after register, go to login
+		window.location.href = "/login";
 	};
 
 	return (
 		<Router>
-			<Layout>
-				<Routes>
-					<Route path="/" element={<Home />} />
-					<Route path="/login" element={<Login onLogin={handleLogin} />} />
-					<Route
-						path="/register"
-						element={<Register onRegister={handleRegister} />}
-					/>
-					{/* <Route path="/fir-filing" element={<FirFiling />} /> */}
-					<Route path="/form-wizard" element={<FormWizard />} />
-					<Route path="/fir-success" element={<FIRSuccess />} />
-					<Route path="/track-fir" element={<TrackFIRStatus />} />
-					<Route path="/digital-locker" element={<DigitalLocker />} />
-					<Route path="/my-firs" element={<MyFIRs />} />
-					<Route path="/my-locker" element={<MyLocker />} />
-					<Route path="/legal-suggest" element={<LegalSuggest />} />
-					<Route path="/know-your-rights" element={<KnowYourRights />} />
-					<Route path="/nearby-police" element={<NearbyPoliceStations />} />
-					<Route path="/admin-dashboard" element={<AdminDashboard />} />
-					<Route path="/police-dashboard" element={<PoliceDashboard />} />
-				</Routes>
-			</Layout>
+			<Routes>
+				{/* User Routes (wrapped in user Layout) */}
+				<Route
+					path="/"
+					element={
+						<Layout>
+							<Home />
+						</Layout>
+					}
+				/>
+				<Route
+					path="/login"
+					element={
+						<Layout>
+							<Login onLogin={handleLogin} />
+						</Layout>
+					}
+				/>
+				<Route
+					path="/register"
+					element={
+						<Layout>
+							<Register onRegister={handleRegister} />
+						</Layout>
+					}
+				/>
+				<Route
+					path="/fir-filing"
+					element={
+						<Layout>
+							<FirFiling />
+						</Layout>
+					}
+				/>
+				<Route
+					path="/fir-success"
+					element={
+						<Layout>
+							<FIRSuccess />
+						</Layout>
+					}
+				/>
+				<Route
+					path="/track-fir"
+					element={
+						<Layout>
+							<TrackFIRStatus />
+						</Layout>
+					}
+				/>
+				<Route
+					path="/digital-locker"
+					element={
+						<Layout>
+							<DigitalLocker />
+						</Layout>
+					}
+				/>
+				<Route
+					path="/my-firs"
+					element={
+						<Layout>
+							<MyFIRs />
+						</Layout>
+					}
+				/>
+				<Route
+					path="/my-locker"
+					element={
+						<Layout>
+							<MyLocker />
+						</Layout>
+					}
+				/>
+				<Route
+					path="/legal-suggest"
+					element={
+						<Layout>
+							<LegalSuggest />
+						</Layout>
+					}
+				/>
+				<Route
+					path="/know-your-rights"
+					element={
+						<Layout>
+							<KnowYourRights />
+						</Layout>
+					}
+				/>
+				<Route
+					path="/nearby-police"
+					element={
+						<Layout>
+							<NearbyPoliceStations />
+						</Layout>
+					}
+				/>
+
+				{/* Admin Routes (own layout) */}
+				<Route path="/admin/*" element={<AdminLayout />} />
+				<Route path="/admin/add-station" element={<AddStation />} />
+				<Route path="/admin/manage-stations" element={<ManageStations />} />
+
+				{/* Police Routes */}
+				<Route path="/police-dashboard" element={<PoliceDashboard />} />
+				<Route path="/admin/edit-station/:id" element={<EditStation />} />
+			</Routes>
 		</Router>
 	);
 }

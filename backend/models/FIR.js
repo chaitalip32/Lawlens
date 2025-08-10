@@ -19,12 +19,13 @@ const FIRSchema = new mongoose.Schema({
   victimContact: String,
   suspectDetails: String,
   mediaFiles: [{ filename: String, url: String }],
-  assignedStation: { type: mongoose.Schema.Types.ObjectId, ref: "Station" },
+  assignedStation: { type: String, ref: "Station", required: true },
   status: { type: String, default: "Pending" },
   notes: [{ text: String, date: Date }],
   createdAt: { type: Date, default: Date.now },
 });
 
+// Auto-generate FIR number if missing before save
 FIRSchema.pre("save", function (next) {
   if (!this.firNumber) {
     this.firNumber = "FIR-" + Date.now();
