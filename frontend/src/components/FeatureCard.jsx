@@ -23,7 +23,7 @@ const FeatureCard = ({ title, description }) => {
 		}
 
 		if (title === "FIR Filing") {
-			navigate(isLoggedIn ? "/fir-filing" : "/login");
+			navigate(isLoggedIn ? "/form-wizard" : "/login");
 		} else if (title === "Track FIR Status") {
 			navigate(isLoggedIn ? "/track-fir" : "/login");
 		} else if (title === "Digital Locker") {

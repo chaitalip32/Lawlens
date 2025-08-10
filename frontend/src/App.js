@@ -7,7 +7,8 @@ import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import Login from "./auth/Login";
 import Register from "./auth/Register";
-import FirFiling from "./pages/FirFiling";
+// import FirFiling from "./pages/FirFiling";
+import FormWizard from "./components/FormWizard";
 import FIRSuccess from "./pages/FIRSuccess";
 import TrackFIRStatus from "./pages/TrackFIRStatus";
 import DigitalLocker from "./pages/DigitalLocker";
@@ -38,7 +39,8 @@ function App() {
 						path="/register"
 						element={<Register onRegister={handleRegister} />}
 					/>
-					<Route path="/fir-filing" element={<FirFiling />} />
+					{/* <Route path="/fir-filing" element={<FirFiling />} /> */}
+					<Route path="/form-wizard" element={<FormWizard />} />
 					<Route path="/fir-success" element={<FIRSuccess />} />
 					<Route path="/track-fir" element={<TrackFIRStatus />} />
 					<Route path="/digital-locker" element={<DigitalLocker />} />

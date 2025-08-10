@@ -1,73 +1,42 @@
-/** @format */
-
-// backend/routes/fir.js
 const express = require("express");
 const router = express.Router();
-const Fir = require("../models/FIR"); // ✅ fixed variable name
-const { v4: uuidv4 } = require("uuid");
+const FIR = require("../models/FIR");
+const { sendEmail } = require("../utils/email");
 
-// Save FIR
-router.post("/submit", async (req, res) => {
-	try {
-		const firId = uuidv4().split("-")[0].toUpperCase(); // short FIR ID
-		const newFir = new Fir({
-			...req.body,
-			firId,
-			statusHistory: [{ status: "Submitted", timestamp: new Date() }],
-		});
-
-		await newFir.save();
-		res.json({ success: true, msg: "FIR submitted", firId });
-	} catch (err) {
-		console.error("FIR Save Error:", err);
-		res.status(500).json({ success: false, msg: "Failed to submit FIR" });
-	}
-});
-
-// Get FIR status by ID
-router.get("/status/:firId", async (req, res) => {
-	try {
-		const fir = await Fir.findOne({ firId: req.params.firId });
-		if (!fir) return res.status(404).json({ msg: "FIR not found" });
-
-		res.json({
-			firId: fir.firId,
-			status: fir.status,
-			history: fir.statusHistory,
-		});
-	} catch (err) {
-		res.status(500).json({ msg: "Error fetching FIR status" });
-	}
-});
-
-// Get all FIRs by phone or email
-// Add route to fetch FIRs by logged-in user's email
-router.get('/by-user', async (req, res) => {
+// Submit FIR
+router.post("/", async (req, res) => {
   try {
-    const { email, phone } = req.query;
-    if (!email && !phone) return res.status(400).json({ msg: 'Email or phone required' });
+    const firData = req.body;
 
-    const query = email ? { email } : { phone };
-    const firs = await Fir.find(query).sort({ createdAt: -1 });
-    res.json(firs);
+    if (!firData.complainantEmail) {
+      return res.status(400).json({ message: "Complainant email is required" });
+    }
+
+    // Additional validations can be added here
+
+    // Save FIR
+    const fir = new FIR(firData);
+    await fir.save();
+
+    // Send confirmation email
+    await sendEmail(
+      fir.complainantEmail,
+      "FIR Submission Confirmation",
+      `Your FIR has been successfully submitted.\nReference ID: ${fir.firNumber}\nThank you for your cooperation.`
+    );
+
+    res.json({ message: "FIR submitted successfully.", fir });
   } catch (err) {
-    res.status(500).json({ msg: 'Failed to retrieve FIRs' });
+    console.error(err);
+    res.status(500).json({ message: "Failed to submit FIR." });
   }
 });
 
-// Add route to fetch uploaded files by logged-in user's email
-router.get('/by-user', async (req, res) => {
-  try {
-    const { userId } = req.query;
-    if (!userId) return res.status(400).json({ msg: 'User ID required' });
-
-    const files = await Locker.find({ userId }).sort({ createdAt: -1 });
-    res.json(files);
-  } catch (err) {
-    console.error('Fetch Locker Error:', err);
-    res.status(500).json({ msg: 'Failed to retrieve locker files' });
-  }
+// Get FIR PDF placeholder
+router.get("/:id/pdf", async (req, res) => {
+  const { id } = req.params;
+  // TODO: Implement PDF generation logic here
+  res.status(501).send("PDF generation not implemented yet.");
 });
-
 
 module.exports = router;

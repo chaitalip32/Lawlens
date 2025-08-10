@@ -1,25 +1,35 @@
-// backend/models/FIR.js
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 
-const statusHistorySchema = new mongoose.Schema({
-  status: String,
-  timestamp: { type: Date, default: Date.now },
+const FIRSchema = new mongoose.Schema({
+  firNumber: { type: String, unique: true, required: true },
+  complainantType: { type: String, required: true },
+  complainantName: { type: String, required: true },
+  complainantContact: { type: String, required: true },
+  complainantEmail: { type: String, required: true },
+  crimeType: { type: String, required: true },
+  crimeDescription: { type: String, required: true },
+  crimeLocationAddress: { type: String, required: true },
+  crimeLocationCoordinates: {
+    lat: Number,
+    lng: Number,
+  },
+  victimName: String,
+  victimGender: String,
+  victimDOB: Date,
+  victimContact: String,
+  suspectDetails: String,
+  mediaFiles: [{ filename: String, url: String }],
+  assignedStation: { type: mongoose.Schema.Types.ObjectId, ref: "Station" },
+  status: { type: String, default: "Pending" },
+  notes: [{ text: String, date: Date }],
+  createdAt: { type: Date, default: Date.now },
 });
 
-const firSchema = new mongoose.Schema({
-  firId: String,
-  fullName: String,
-  email: String,
-  phone: String,
-  incident: String,
-  location: String,
-  datetime: String,
-  suspect: String,
-  status: {
-    type: String,
-    default: 'Submitted'
-  },
-  statusHistory: [statusHistorySchema]
-}, { timestamps: true });
+FIRSchema.pre("save", function (next) {
+  if (!this.firNumber) {
+    this.firNumber = "FIR-" + Date.now();
+  }
+  next();
+});
 
-module.exports = mongoose.model('FIR', firSchema);
+module.exports = mongoose.model("FIR", FIRSchema);

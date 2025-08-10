@@ -1,122 +1,117 @@
-import React, { useState } from 'react';
-import '../assets/styles/fir.css';
-import axios from 'axios';
-import { useNavigate } from 'react-router-dom';
+// import React, { useReducer, useState, useEffect } from "react";
+// import Step1 from "./steps/Step1";
+// import Step2 from "./steps/Step2";
+// import Step3Review from "./steps/Step3Review";
+// import OTPModal from "./OTPModal";
+// import SuccessPage from "./SuccessPage";
+// import api from "../api";
 
-const FirFiling = () => {
-  const navigate = useNavigate();
+// const initialState = {
+//   // Step1 essentials
+//   complainantType: "Victim",
+//   complainantName: "",
+//   complainantContact: "",
+//   complainantEmail: "",
+//   crimeType: "",
+//   crimeDescription: "",
+//   crimeLocationAddress: "",
+//   crimeLocationCoordinates: null,
+//   // Step2
+//   victimName: "",
+//   victimGender: "",
+//   victimDOB: "",
+//   victimContact: "",
+//   suspectDetails: "",
+//   mediaFiles: [],
+//   // Step3
+//   stationAssignedName: "",
+//   stationAssignedLocation: "",
+//   // system
+//   firNumber: null,
+// };
 
-  const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    phone: '',
-    incident: '',
-    location: '',
-    datetime: '',
-    suspect: '',
-    otp: ''
-  });
+// function reducer(state, action){
+//   switch(action.type){
+//     case "UPDATE": return {...state, ...action.payload};
+//     case "ADD_FILES": return {...state, mediaFiles: [...state.mediaFiles, ...action.payload]};
+//     case "REMOVE_FILE": return {...state, mediaFiles: state.mediaFiles.filter((_,i)=>i!==action.payload)};
+//     case "RESET": return initialState;
+//     default: return state;
+//   }
+// }
 
-  const [otpSent, setOtpSent] = useState(false);
-  const [otpVerified, setOtpVerified] = useState(false);
-  const [otpStatus, setOtpStatus] = useState('');
-  const [otpError, setOtpError] = useState('');
+// export default function FormWizard(){
+//   const [state, dispatch] = useReducer(reducer, initialState);
+//   const [step, setStep] = useState(1);
+//   const [showOTP, setShowOTP] = useState(false);
+//   const [otpLoading, setOtpLoading] = useState(false);
+//   const [submitting, setSubmitting] = useState(false);
+//   const [successData, setSuccessData] = useState(null);
+//   const [stations, setStations] = useState([]);
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+//   useEffect(()=>{ // fetch stations
+//     api.get("/stations").then(r=>setStations(r.data)).catch(()=>setStations([]));
+//   },[]);
 
-  const sendOTP = async () => {
-    try {
-      await axios.post('http://localhost:5000/api/otp/send-otp', { email: formData.email });
-      setOtpSent(true);
-      setOtpStatus('OTP sent successfully.');
-      setOtpError('');
-    } catch {
-      setOtpError('Failed to send OTP.');
-      setOtpStatus('');
-    }
-  };
+//   const goNext = ()=> setStep(s=>Math.min(3, s+1));
+//   const goPrev = ()=> setStep(s=>Math.max(1, s-1));
 
-  const verifyOTP = async () => {
-    try {
-      const res = await axios.post('http://localhost:5000/api/otp/verify-otp', {
-        email: formData.email,
-        otp: formData.otp
-      });
-      if (res.data.success) {
-        setOtpVerified(true);
-        setOtpStatus('OTP verified successfully. You can now submit the FIR.');
-        setOtpError('');
-      } else {
-        setOtpError('Invalid OTP.');
-        setOtpStatus('');
-      }
-    } catch {
-      setOtpError('Error verifying OTP.');
-      setOtpStatus('');
-    }
-  };
+//   const startOtpFlow = async () => {
+//     if(!state.complainantEmail) { alert("Email required for OTP"); return; }
+//     try{
+//       setOtpLoading(true);
+//       await api.post("/otp/send", { email: state.complainantEmail });
+//       setShowOTP(true);
+//     }catch(err){
+//       alert(err?.response?.data?.message || "Failed to send OTP");
+//     }finally{ setOtpLoading(false); }
+//   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!otpVerified) {
-      setOtpError('Please verify OTP before submitting FIR');
-      return;
-    }
+//   const verifyOtpAndSubmit = async (otp) => {
+//     try{
+//       setSubmitting(true);
+//       await api.post("/otp/verify", { email: state.complainantEmail, otp });
+//       // after verify submit FIR
+//       const formData = new FormData();
+//       // attach JSON part
+//       const jsonPart = {
+//         ...state,
+//         reportedDateTime: new Date().toISOString()
+//       };
+//       formData.append("data", JSON.stringify(jsonPart));
+//       // append files
+//       state.mediaFiles.forEach((f) => formData.append("media", f));
+//       const res = await api.post("/fir/submit", formData, {
+//         headers: { "Content-Type": "multipart/form-data" }
+//       });
+//       const data = res.data;
+//       setSuccessData(data);
+//       setShowOTP(false);
+//       setStep(4); // success
+//     }catch(err){
+//       alert(err?.response?.data?.message || "Submission failed");
+//     }finally{
+//       setSubmitting(false);
+//     }
+//   };
 
-    try {
-      await axios.post('http://localhost:5000/api/fir/submit', formData);
-      navigate('/fir-success');
-    } catch {
-      setOtpError('Failed to submit FIR.');
-    }
-  };
+//   if(step === 4 && successData){
+//     return <SuccessPage fir={successData} />;
+//   }
 
-  return (
-      <div className="fir-form-container">
-        <h2>FIR Filing Form</h2>
+//   return (
+//     <>
+//       <div className="progress" role="progressbar" aria-valuenow={step}>
+//         <div className={`step ${step>=1?"active":""}`}/> 
+//         <div className={`step ${step>=2?"active":""}`}/> 
+//         <div className={`step ${step>=3?"active":""}`}/>
+//       </div>
 
-        <form onSubmit={handleSubmit}>
-          <fieldset>
-            <legend>Personal Details</legend>
-            <input name="fullName" onChange={handleChange} placeholder="Full Name" required />
-            <input name="email" onChange={handleChange} placeholder="Email" type="email" required />
-            <input name="phone" onChange={handleChange} placeholder="Phone Number" required />
-          </fieldset>
+//       {step===1 && <Step1 state={state} dispatch={dispatch} onNext={goNext} />}
+//       {step===2 && <Step2 state={state} dispatch={dispatch} onNext={goNext} onPrev={goPrev} />}
+//       {step===3 && <Step3Review state={state} dispatch={dispatch} onPrev={goPrev} onEdit={()=>setStep(1)} onStartOtp={startOtpFlow} stations={stations} />}
 
-          <fieldset>
-            <legend>Incident Details</legend>
-            <textarea name="incident" onChange={handleChange} placeholder="Describe the incident" required />
-            <input name="location" onChange={handleChange} placeholder="Location" />
-            <input name="datetime" onChange={handleChange} type="datetime-local" required />
-          </fieldset>
-
-          <fieldset>
-            <legend>Suspect Details (Optional)</legend>
-            <input name="suspect" onChange={handleChange} placeholder="Name / Description" />
-          </fieldset>
-
-          <fieldset>
-            <legend>Email / OTP Confirmation</legend>
-            <input name="otp" onChange={handleChange} placeholder="Enter OTP" />
-            <div className="otp-btns">
-              <button type="button" onClick={sendOTP} disabled={otpSent}>Send OTP</button>
-              <button type="button" onClick={verifyOTP} disabled={otpVerified}>Verify OTP</button>
-            </div>
-            {otpStatus && <div className="otp-status success">{otpStatus}</div>}
-            {otpError && <div className="otp-status error">{otpError}</div>}
-          </fieldset>
-
-          <fieldset>
-            <legend>Disclaimer</legend>
-            <p>By submitting, you confirm that the information provided is true to the best of your knowledge.</p>
-          </fieldset>
-
-          <button type="submit" disabled={!otpVerified}>Submit FIR</button>
-        </form>
-      </div>
-  );
-};
-
-export default FirFiling;
+//       {showOTP && <OTPModal onClose={()=>setShowOTP(false)} onVerify={verifyOtpAndSubmit} loading={otpLoading || submitting} />}
+//     </>
+//   )
+// }

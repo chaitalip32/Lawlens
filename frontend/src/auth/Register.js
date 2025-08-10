@@ -1,3 +1,4 @@
+//frontend/src/auth/Register.js
 import React, { useState } from 'react';
 import axios from 'axios';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
