@@ -11,8 +11,9 @@ import AdminLayout from "./pages/Admin/layouts/AdminLayout";
 import Home from "./pages/Home";
 import Login from "./auth/Login";
 import Register from "./auth/Register";
-import FirFiling from "./pages/FirFiling";
+import FIRForm from "./pages/FIRForm";
 import FIRSuccess from "./pages/FIRSuccess";
+import SuccessPage from "./pages/SuccessPage";
 import TrackFIRStatus from "./pages/TrackFIRStatus";
 import DigitalLocker from "./pages/DigitalLocker";
 import MyLocker from "./pages/MyLocker";
@@ -20,6 +21,7 @@ import MyFIRs from "./pages/MyFIRs";
 import LegalSuggest from "./pages/LegalSuggest";
 import KnowYourRights from "./pages/KnowYourRights";
 import NearbyPoliceStations from "./components/NearbyPoliceStations";
+
 // Police Pages
 import PoliceDashboard from "./pages/PoliceDashboard";
 
@@ -65,10 +67,10 @@ function App() {
 					}
 				/>
 				<Route
-					path="/fir-filing"
+					path="/fir-form"
 					element={
 						<Layout>
-							<FirFiling />
+							<FIRForm />
 						</Layout>
 					}
 				/>
@@ -137,6 +139,7 @@ function App() {
 					}
 				/>
 
+				<Route path="/success" element={<SuccessPage />} />
 				{/* Admin Routes (own layout) */}
 				<Route path="/admin/*" element={<AdminLayout />} />
 				<Route path="/admin/add-station" element={<AddStation />} />

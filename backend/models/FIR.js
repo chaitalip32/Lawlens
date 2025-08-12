@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 
 const FIRSchema = new mongoose.Schema({
-  firNumber: { type: String, unique: true, required: true },
+  firNumber: { type: String, unique: true },
   complainantType: { type: String, required: true },
   complainantName: { type: String, required: true },
   complainantContact: { type: String, required: true },

@@ -8,7 +8,7 @@ const authRoutes = require('./routes/auth');
 const lockerRoutes = require('./routes/locker');
 const legalSuggest = require('./routes/legalSuggest');
 const stationRoutes = require("./routes/stationRoutes");
-
+const firRoutes = require("./routes/fir");
 const app = express();
 
 // Middleware
@@ -26,6 +26,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/locker', lockerRoutes);
 app.use('/api', legalSuggest);
 app.use("/api/stations", stationRoutes);
+app.use("/api/fir", firRoutes);
 // MongoDB
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB connected"))

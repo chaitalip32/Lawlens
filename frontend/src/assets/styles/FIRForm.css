@@ -1,0 +1,30 @@
+.fir-form-container {
+  width: 60%;
+  margin: auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.error {
+  color: red;
+  font-size: 0.9em;
+}
+
+.success {
+  color: green;
+}
+
+input, select, textarea, button {
+  display: block;
+  margin-bottom: 10px;
+  width: 100%;
+  padding: 8px;
+}
+
+button {
+  background: #003366;
+  color: #fff;
+  border: none;
+  padding: 10px;
+}
