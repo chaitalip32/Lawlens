@@ -1,5 +1,5 @@
 // src/components/Header.jsx
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import '../assets/styles/header.css';
 import { FaUserCircle } from 'react-icons/fa';
@@ -10,6 +10,18 @@ const Header = () => {
   const userEmail = sessionStorage.getItem('userEmail');
   const navigate = useNavigate();
   const [showProfile, setShowProfile] = useState(false);
+  const profileRef = useRef(null);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (profileRef.current && !profileRef.current.contains(event.target)) {
+        setShowProfile(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const handleLogout = () => {
     sessionStorage.clear();
@@ -20,24 +32,30 @@ const Header = () => {
     <header className="site-header">
       <nav className="navbar">
         <Link to="/" className="nav-brand">LawLens</Link>
-        <GoogleTranslate /> {/* This will show only one dropdown */}
+        <GoogleTranslate />
 
         <ul className="nav-links">
           <li><Link to="/">Home</Link></li>
           {isLoggedIn ? (
-            <>
-              <li className="profile-icon" onClick={() => setShowProfile(!showProfile)}>
+            <li ref={profileRef} className="profile-icon">
+              <div
+                className="profile-trigger"
+                onClick={() => setShowProfile(!showProfile)}
+              >
                 <FaUserCircle size={28} />
-                {showProfile && (
-                  <div className="profile-dropdown">
-                    <p><strong>{userEmail}</strong></p>
-                    <Link className="profile-link" to="/my-firs">My FIRs</Link>
-                    <Link className="profile-link" to="/my-locker">My Documents</Link>
-                    <button className="logout-btn" onClick={handleLogout}>Logout</button>
+              </div>
+              {showProfile && (
+                <div className="profile-dropdown">
+                  <div className="profile-header">
+                    <FaUserCircle size={50} className="profile-avatar" />
+                    <p className="profile-email">{userEmail}</p>
                   </div>
-                )}
-              </li>
-            </>
+                  <Link className="profile-link" to="/my-firs">📄 My FIRs</Link>
+                  <Link className="profile-link" to="/my-locker">📂 My Documents</Link>
+                  <button className="logout-btn" onClick={handleLogout}>Logout</button>
+                </div>
+              )}
+            </li>
           ) : (
             <>
               <li><Link to="/login">Login</Link></li>

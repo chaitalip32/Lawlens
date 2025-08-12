@@ -10,15 +10,14 @@
 .nav-brand {
   font-size: 1.8rem;
   font-weight: 700;
-  color: #ffd700; /* Gold-yellow to stand out */
+  color: #ffd700;
   text-decoration: none;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   letter-spacing: 1px;
   transition: color 0.3s ease;
 }
 
 .nav-brand:hover {
-  color: #ffffff; /* Changes to white on hover */
+  color: #ffffff;
 }
 
 .nav-links {
@@ -35,42 +34,66 @@
   cursor: pointer;
 }
 
-.user-email {
-  font-weight: bold;
-  color: #ffd700;
-}
-
 .profile-icon {
   position: relative;
-  cursor: pointer;
   margin-left: 1rem;
-  color: #fff;
+}
+
+.profile-trigger {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.profile-trigger:hover {
+  transform: scale(1.1);
 }
 
 .profile-dropdown {
   position: absolute;
-  top: 36px;
+  top: 40px;
   right: 0;
   background: #fff;
-  border: 1px solid #ddd;
-  padding: 10px;
-  border-radius: 8px;
-  min-width: 180px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  min-width: 200px;
+  padding: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   z-index: 100;
+  animation: fadeIn 0.2s ease-in-out;
 }
 
-.profile-dropdown p {
-  margin: 0 0 10px;
-  color: #333;
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.profile-header {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.profile-avatar {
+  color: #555;
+}
+
+.profile-name {
+  margin: 6px 0 0;
+  font-weight: bold;
+  color: #002f6c;
+}
+
+.profile-email {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #666;
 }
 
 .profile-link {
   display: block;
-  color: #002f6c !important; /* Make sure it's applied */
-  background-color: transparent;
+  color: #002f6c !important;
   text-decoration: none;
-  margin: 5px 0;
+  margin: 6px 0;
   font-weight: 500;
   font-size: 0.95rem;
 }
@@ -79,7 +102,6 @@
   text-decoration: underline;
   color: #01408a !important;
 }
-
 
 .logout-btn {
   width: 100%;
@@ -90,6 +112,10 @@
   margin-top: 10px;
   cursor: pointer;
   border-radius: 5px;
+}
+
+.logout-btn:hover {
+  background: #b02a37;
 }
 
 #google_translate_element select {
