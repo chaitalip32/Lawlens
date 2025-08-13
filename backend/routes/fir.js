@@ -1,73 +1,77 @@
-/** @format */
-
-// backend/routes/fir.js
 const express = require("express");
 const router = express.Router();
-const Fir = require("../models/FIR"); // ✅ fixed variable name
-const { v4: uuidv4 } = require("uuid");
+const FIR = require("../models/FIR");
+const Station = require("../models/Station");
+const nodemailer = require("nodemailer");
 
-// Save FIR
+let otpStore = {}; // Temporary in-memory OTP store
+
+// Email transporter
+const transporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS
+  }
+});
+
+// Get stations for dropdown
+router.get("/stations", async (req, res) => {
+  try {
+    const stations = await Station.find({}, "name");
+    res.json(stations);
+  } catch (err) {
+    res.status(500).json({ message: "Error fetching stations" });
+  }
+});
+
+// Send OTP
+router.post("/send-otp", async (req, res) => {
+  const { email } = req.body;
+  const otp = Math.floor(100000 + Math.random() * 900000);
+  otpStore[email] = otp;
+
+  try {
+    await transporter.sendMail({
+      from: process.env.EMAIL_USER,
+      to: email,
+      subject: "LawLens FIR OTP Verification",
+      text: `Your OTP for FIR submission is: ${otp}`
+    });
+    res.json({ message: "OTP sent successfully" });
+  } catch (err) {
+    res.status(500).json({ message: "Error sending OTP" });
+  }
+});
+
+// Verify OTP
+router.post("/verify-otp", (req, res) => {
+  const { email, otp } = req.body;
+  if (otpStore[email] && otpStore[email] == otp) {
+    delete otpStore[email];
+    return res.json({ verified: true });
+  }
+  res.status(400).json({ verified: false, message: "Invalid OTP" });
+});
+
+// Submit FIR
 router.post("/submit", async (req, res) => {
-	try {
-		const firId = uuidv4().split("-")[0].toUpperCase(); // short FIR ID
-		const newFir = new Fir({
-			...req.body,
-			firId,
-			statusHistory: [{ status: "Submitted", timestamp: new Date() }],
-		});
-
-		await newFir.save();
-		res.json({ success: true, msg: "FIR submitted", firId });
-	} catch (err) {
-		console.error("FIR Save Error:", err);
-		res.status(500).json({ success: false, msg: "Failed to submit FIR" });
-	}
-});
-
-// Get FIR status by ID
-router.get("/status/:firId", async (req, res) => {
-	try {
-		const fir = await Fir.findOne({ firId: req.params.firId });
-		if (!fir) return res.status(404).json({ msg: "FIR not found" });
-
-		res.json({
-			firId: fir.firId,
-			status: fir.status,
-			history: fir.statusHistory,
-		});
-	} catch (err) {
-		res.status(500).json({ msg: "Error fetching FIR status" });
-	}
-});
-
-// Get all FIRs by phone or email
-// Add route to fetch FIRs by logged-in user's email
-router.get('/by-user', async (req, res) => {
   try {
-    const { email, phone } = req.query;
-    if (!email && !phone) return res.status(400).json({ msg: 'Email or phone required' });
+    const fir = new FIR(req.body);
+    await fir.save();
 
-    const query = email ? { email } : { phone };
-    const firs = await Fir.find(query).sort({ createdAt: -1 });
-    res.json(firs);
+    // Send confirmation email
+    await transporter.sendMail({
+      from: process.env.EMAIL_USER,
+      to: req.body.complainantEmail,
+      subject: "FIR Submitted Successfully",
+      text: `Your FIR has been submitted successfully. FIR ID: ${fir.firNumber}`
+    });
+
+    res.json({ message: "FIR submitted successfully", firNumber: fir.firNumber });
   } catch (err) {
-    res.status(500).json({ msg: 'Failed to retrieve FIRs' });
+    res.status(500).json({ message: "Error submitting FIR", error: err.message });
   }
 });
-
-// Add route to fetch uploaded files by logged-in user's email
-router.get('/by-user', async (req, res) => {
-  try {
-    const { userId } = req.query;
-    if (!userId) return res.status(400).json({ msg: 'User ID required' });
-
-    const files = await Locker.find({ userId }).sort({ createdAt: -1 });
-    res.json(files);
-  } catch (err) {
-    console.error('Fetch Locker Error:', err);
-    res.status(500).json({ msg: 'Failed to retrieve locker files' });
-  }
-});
-
 
 module.exports = router;

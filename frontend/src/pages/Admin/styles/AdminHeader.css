@@ -1,0 +1,25 @@
+.admin-header {
+  background-color: #1e293b;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+}
+
+.admin-header .logo {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.admin-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-info img {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+}

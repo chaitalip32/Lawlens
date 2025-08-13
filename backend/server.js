@@ -1,36 +1,40 @@
-// backend/server.js
-require('dotenv').config(); // ✅ Top of the file
+require('dotenv').config();
 
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
-const dotenv = require('dotenv');
-const authRoutes = require('./routes/auth');
-const otpRoutes = require('./routes/otp');
-const firRoutes = require('./routes/fir');
-const lockerRoutes = require('./routes/locker');
 const path = require('path');
-dotenv.config();
-
+const authRoutes = require('./routes/auth');
+const lockerRoutes = require('./routes/locker');
+const legalSuggest = require('./routes/legalSuggest');
+const stationRoutes = require("./routes/stationRoutes");
+const firRoutes = require("./routes/fir");
 const app = express();
-app.use(cors());
+
+// Middleware
+app.use(cors({
+  origin: 'http://localhost:3000', // exact frontend URL
+  credentials: true               // allow cookies/credentials
+}));
+
 app.use(express.json());
-app.use('/api/otp', otpRoutes);
-app.use('/api/fir', firRoutes);
-app.use('/api/fir', require('./routes/fir'));
-app.use('/api/locker',lockerRoutes);
-app.use('/api/locker', lockerRoutes);
-app.use('/uploads', express.static('uploads'));
+// app.use(bodyParser.json());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-mongoose.connect(process.env.MONGO_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-}).then(() => console.log("MongoDB connected"))
+// Routes
+app.use('/api/auth', authRoutes);
+app.use('/api/locker', lockerRoutes);
+app.use('/api', legalSuggest);
+app.use("/api/stations", stationRoutes);
+app.use("/api/fir", firRoutes);
+// MongoDB
+mongoose.connect(process.env.MONGO_URI)
+  .then(() => console.log("MongoDB connected"))
   .catch((err) => console.error(err));
 
-app.use('/api', authRoutes);
-
+// Server
 app.listen(process.env.PORT, () => {
   console.log(`Server running on port ${process.env.PORT}`);
+  console.log(process.env.PORT, process.env.MONGO_URI);
+
 });

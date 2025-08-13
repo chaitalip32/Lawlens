@@ -1,0 +1,88 @@
+.auth-container {
+  max-width: 400px;
+  margin: 3rem auto;
+  padding: 2rem;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 47, 108, 0.1);
+}
+
+.auth-container h2 {
+  text-align: center;
+  color: #002f6c;
+  margin-bottom: 1.5rem;
+}
+
+.auth-container form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-container input {
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  width: 100%;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #555;
+}
+
+.auth-container button {
+  padding: 0.75rem;
+  background-color: #002f6c;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.auth-container button:hover {
+  background-color: #01408a;
+}
+
+.auth-success {
+  color: green;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.auth-error {
+  color: red;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.auth-switch-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.auth-switch-text {
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.auth-switch-text a,
+.forgot-password a {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+.forgot-password {
+  margin: -0.5rem 0 1rem;
+  text-align: right;
+  font-size: 0.9rem;
+}

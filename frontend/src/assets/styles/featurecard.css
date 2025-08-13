@@ -1,0 +1,40 @@
+.feature-card {
+  border: 1px solid #ccc;
+  padding: 1rem;
+  border-radius: 10px;
+  text-align: center;
+  transition: transform 0.3s ease;
+  background: #f9f9f9;
+  cursor: pointer;
+}
+
+.feature-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px rgba(0, 47, 108, 0.15);
+}
+
+.feature-card.clickable {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card.clickable:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 15px rgba(0, 47, 108, 0.2);
+}
+
+
+@keyframes clickPulse {
+  0% {
+    transform: scale(1);
+    background-color: #e0f0ff;
+  }
+  50% {
+    transform: scale(0.95);
+    background-color: #b3daff;
+  }
+  100% {
+    transform: scale(1);
+    background-color: #f9f9f9;
+  }
+}

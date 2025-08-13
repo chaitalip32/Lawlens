@@ -1,0 +1,7 @@
+.success-container {
+  text-align: center;
+  padding: 40px;
+}
+.success-container h2 {
+  color: green;
+}

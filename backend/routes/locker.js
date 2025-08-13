@@ -56,13 +56,12 @@ router.post('/upload', upload.single('file'), async (req, res) => {
 // Get all documents by user ID
 router.get('/by-user/:userId', async (req, res) => {
   try {
-    const docs = await Locker.find({ userId: req.params.userId }).sort({ uploadedAt: -1 });
+    const docs = await Locker.find({ userId: req.params.userId }).sort({ createdAt: -1 });
     res.json(docs);
   } catch (err) {
     console.error('Fetch Error:', err);
     res.status(500).json({ msg: 'Failed to fetch documents' });
   }
 });
-
 
 module.exports = router;

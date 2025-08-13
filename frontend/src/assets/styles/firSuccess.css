@@ -1,0 +1,33 @@
+/* firSuccess.css */
+
+.success-message {
+  text-align: center;
+  padding: 3rem 1rem;
+  font-family: Arial, sans-serif;
+}
+
+.success-message h3 {
+  color: #28a745;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.success-message p {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  color: #002f6c;
+}
+
+.success-message button {
+  background-color: #002f6c;
+  color: white;
+  padding: 0.8rem 2rem;
+  border-radius: 6px;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.success-message button:hover {
+  background-color: #01408a;
+}

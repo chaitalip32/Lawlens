@@ -1,0 +1,41 @@
+/* File: assets/styles/NearbyPoliceStations.css */
+
+.nearby-container {
+  max-width: 900px;
+  margin: auto;
+  padding: 1rem;
+  font-family: Arial, sans-serif;
+}
+
+.map {
+  height: 400px;
+  width: 100%;
+  margin-bottom: 1.5rem;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+}
+
+.station-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.station-card {
+  flex: 1 1 260px;
+  border: 1px solid #ddd;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  background: #fff;
+}
+
+.error {
+  color: red;
+  font-weight: bold;
+}
+
+.info {
+  font-style: italic;
+  color: #444;
+}

@@ -1,0 +1,91 @@
+/* firStatusTracking.css */
+
+.fir-track-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  background-color: #f5f7fa;
+}
+
+.fir-form-container {
+  width: 100%;
+  max-width: 700px;
+  padding: 2rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 47, 108, 0.1);
+}
+
+.fir-form-container h2 {
+  text-align: center;
+  color: #002f6c;
+  margin-bottom: 1.5rem;
+}
+
+.search-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.search-group input {
+  flex: 1;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.search-group button {
+  padding: 0.75rem 1.5rem;
+  background-color: #002f6c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.search-group button:hover {
+  background-color: #01408a;
+}
+
+.fir-status-card {
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  padding: 1rem;
+  margin-top: 1rem;
+  border-radius: 8px;
+}
+
+.fir-status-card h4 {
+  color: #002f6c;
+}
+
+.fir-status-card ul {
+  list-style: disc;
+  margin-left: 20px;
+}
+
+.error-msg {
+  color: red;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.no-records {
+  text-align: center;
+  margin-top: 1rem;
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .search-group {
+    flex-direction: column;
+  }
+
+  .search-group button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,30 @@
+.admin-sidebar {
+  background-color: #0f172a;
+  color: white;
+  min-width: 230px;
+  padding: 20px;
+}
+
+
+.admin-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-sidebar a {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+}
+
+.admin-sidebar a:hover {
+  background-color: #334155;
+  color: white;
+}
+
+.admin-sidebar .active {
+  background-color: #2563eb;
+  color: white;
+}
