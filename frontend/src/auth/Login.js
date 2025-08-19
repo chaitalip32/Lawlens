@@ -60,7 +60,7 @@ const Login = () => {
       sessionStorage.setItem('userEmail', res.data.user.email); // ✅ Store email
       // Redirect based on role
       if (res.data.user.role === 'Admin') navigate('/admin/');
-      else if (res.data.user.role === 'Police') navigate('/police-dashboard');
+      else if (res.data.user.role === 'Police') navigate('/police/');
       else navigate('/');
 
     } catch (err) {

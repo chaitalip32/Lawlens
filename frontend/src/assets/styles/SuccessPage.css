@@ -1,7 +1,42 @@
 .success-container {
+  max-width: 500px;
+  margin: 50px auto;
+  padding: 30px 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   text-align: center;
-  padding: 40px;
+  font-family: Arial, sans-serif;
 }
+
 .success-container h2 {
-  color: green;
+  color: #28a745;
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+.success-container p {
+  font-size: 1.1rem;
+  color: #555;
+}
+
+.success-container strong {
+  font-size: 1.2rem;
+  color: #000;
+}
+
+/* ✅ Responsive Design */
+@media (max-width: 600px) {
+  .success-container {
+    margin: 20px;
+    padding: 20px 15px;
+  }
+
+  .success-container h2 {
+    font-size: 1.5rem;
+  }
+
+  .success-container p {
+    font-size: 1rem;
+  }
 }

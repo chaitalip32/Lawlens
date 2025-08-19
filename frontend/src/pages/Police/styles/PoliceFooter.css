@@ -1,0 +1,20 @@
+.police-footer {
+  background: #0a2e5c; /* Navy Blue */
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  font-size: 14px;
+}
+
+.police-footer a {
+  color: #a8c4f0; /* Light Steel Blue */
+  text-decoration: none;
+  margin-left: 15px;
+  transition: color 0.3s;
+}
+
+.police-footer a:hover {
+  color: white;
+}

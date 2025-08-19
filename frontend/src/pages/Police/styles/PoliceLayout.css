@@ -1,0 +1,19 @@
+.police-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f4f6f9; /* Light Grey */
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.police-body {
+  display: flex;
+  flex: 1;
+}
+
+.police-content {
+  flex: 1;
+  padding: 20px;
+  background: #f4f6f9;
+  overflow-y: auto;
+}

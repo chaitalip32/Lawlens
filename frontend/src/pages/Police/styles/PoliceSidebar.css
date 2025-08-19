@@ -1,0 +1,44 @@
+.police-sidebar {
+  width: 230px;
+  background: #1b365d; /* Dark Navy */
+  color: white;
+  padding: 20px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: calc(100vh - 60px);
+}
+
+.police-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.police-sidebar a {
+  text-decoration: none;
+  color: white;
+  font-size: 15px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+
+.police-sidebar a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.police-sidebar .active {
+  background: #3f72af; /* Steel Blue Highlight */
+  font-weight: bold;
+}
+
+/* Special Styling for Logout */
+.police-sidebar a[href="/logout"] {
+  color: #ffcccc; /* Light Red */
+}
+
+.police-sidebar a[href="/logout"]:hover {
+  background: #d9534f; /* Red */
+  color: white;
+}

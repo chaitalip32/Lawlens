@@ -26,7 +26,7 @@ const LegalSuggest = () => {
   const handleFIRClick = () => {
     const isLoggedIn = sessionStorage.getItem('isLoggedIn');
     if (isLoggedIn) {
-      navigate('/fir-filing');
+      navigate('/fir-form');
     } else {
       navigate('/login', { state: { from: '/fir-filing' } }); // <== Redirect path passed here
     }

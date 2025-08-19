@@ -9,6 +9,7 @@ export default function AdminSidebar() {
         <Link to="/admin/dashboard" className="active">📊 Dashboard</Link>
         <Link to="/admin/manage-stations">🏢 Manage Police Stations</Link>
         <Link to="/admin/add-station">➕ Add Police Station</Link>
+        <Link to="/admin/firs">📂 Submitted FIRs</Link>
         <Link to="/admin/manage-users">👥 Manage Users</Link>
         <Link to="/admin/analytics">📈 Crime Analytics</Link>
         <Link to="/admin/system-logs">📝 System Logs</Link>
