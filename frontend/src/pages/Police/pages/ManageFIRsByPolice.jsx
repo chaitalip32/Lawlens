@@ -10,9 +10,11 @@ export default function ManageFIRs() {
 	const [filterStatus, setFilterStatus] = useState("Pending"); // ✅ default is Pending now
 
 	// Fetch FIRs
+	// ✅ Example: hardcoded stationCode "ANDHERI001"
+	// Later you can pull stationCode from logged-in admin’s session/JWT
 	const fetchFIRs = async () => {
 		try {
-			const res = await fetch("http://localhost:5000/api/fir/all");
+			const res = await fetch("http://localhost:5000/api/fir/station/B-1234");
 			const data = await res.json();
 			if (res.ok) {
 				setFirs(data);
@@ -93,6 +95,7 @@ export default function ManageFIRs() {
 						"In Review",
 						"Accepted",
 						"Rejected",
+						"Solved",
 						"Closed",
 					].map((status) => (
 						<button
@@ -123,8 +126,8 @@ export default function ManageFIRs() {
 						</thead>
 						<tbody>
 							{filteredFIRs.length > 0 ? (
-								filteredFIRs.map((fir,index) => (
-									<tr key={fir._id }>
+								filteredFIRs.map((fir, index) => (
+									<tr key={fir._id}>
 										<td>{fir.firNumber}</td>
 										<td>{fir.complainantName}</td>
 										<td>{fir.complainantContact}</td>
@@ -143,6 +146,7 @@ export default function ManageFIRs() {
 												<option value="In Review">In Review</option>
 												<option value="Accepted">Accepted</option>
 												<option value="Rejected">Rejected</option>
+												<option value="Solved">Solved</option>
 												<option value="Closed">Closed</option>
 											</select>
 										</td>

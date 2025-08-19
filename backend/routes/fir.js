@@ -107,6 +107,7 @@ router.post("/submit", upload.array("mediaFiles", 5), async (req, res) => {
       subject: "FIR Submitted Successfully",
       text: `Your FIR has been submitted successfully. FIR ID: ${fir.firNumber}`
     });
+    console.log("Saved FIR:", fir);
 
     res.json({ message: "FIR submitted successfully", firNumber: fir.firNumber });
   } catch (err) {
@@ -209,6 +210,26 @@ LawLens`
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: "Server error" });
+  }
+});
+
+
+// Get FIRs by stationCode
+router.get("/station/:stationCode", async (req, res) => {
+  try {
+    const { stationCode } = req.params;
+
+    console.log("StationCode:", stationCode);
+    const firs = await FIR.find({ assignedStation: stationCode }).sort({ createdAt: -1 });
+    console.log("FIRs found:", firs);
+    
+    console.log(firs);
+    res.json(firs);
+
+    
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Server error while fetching FIRs" });
   }
 });
 

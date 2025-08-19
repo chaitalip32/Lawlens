@@ -184,7 +184,7 @@ export default function FIRForm() {
           >
             <option value="">Select Station</option>
             {stations.map((st) => (
-              <option key={st._id} value={st.name}>
+              <option key={st._id} value={st.stationCode}>
                 {st.name}
               </option>
             ))}

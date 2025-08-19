@@ -31,6 +31,7 @@ import AddStation from "./pages/Admin/pages/AddStation";
 import ManageStations from "./pages/Admin/pages/ManageStations";
 import EditStation from "./pages/Admin/pages/EditStation";
 import ManageFIRs from "./pages/Admin/pages/ManageFIRs";
+import CrimeAnalytics from "./pages/Admin/pages/CrimeAnalytics";
 
 function App() {
 	const handleLogin = () => {
@@ -137,6 +138,7 @@ function App() {
 				<Route path="/admin/manage-stations" element={<ManageStations />} />
 				<Route path="/admin/edit-station/:id" element={<EditStation />} />
 				<Route path='/admin/firs' element={<ManageFIRs />} />
+				<Route path='/admin/analytics' element={<CrimeAnalytics />} />
 
 				{/* Police Routes */}
 				<Route path="/police/*" element={<PoliceLayout />} />

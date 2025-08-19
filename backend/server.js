@@ -10,7 +10,7 @@ const legalSuggest = require('./routes/legalSuggest');
 const stationRoutes = require("./routes/stationRoutes");
 const firRoutes = require("./routes/fir");
 const app = express();
-
+const analyticsRoutes = require("./routes/analytics");
 // Middleware
 app.use(cors({
   origin: 'http://localhost:3000', // exact frontend URL
@@ -27,6 +27,8 @@ app.use('/api/locker', lockerRoutes);
 app.use('/api', legalSuggest);
 app.use("/api/stations", stationRoutes);
 app.use("/api/fir", firRoutes);
+app.use("/api/analytics", analyticsRoutes);
+
 // MongoDB
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB connected"))
