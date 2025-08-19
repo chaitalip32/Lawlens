@@ -1,18 +1,17 @@
 const express = require('express');
 const router = express.Router();
+const mongoose = require('mongoose');
 const multer = require('multer');
 const crypto = require('crypto');
 const path = require('path');
 const fs = require('fs');
 const Locker = require('../models/Locker'); // Mongoose model
 
-// Ensure uploads folder exists
+// Storage
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     const uploadPath = path.join(__dirname, '../uploads');
-    if (!fs.existsSync(uploadPath)) {
-      fs.mkdirSync(uploadPath, { recursive: true });
-    }
+    if (!fs.existsSync(uploadPath)) fs.mkdirSync(uploadPath, { recursive: true });
     cb(null, uploadPath);
   },
   filename: (req, file, cb) => {
@@ -21,47 +20,77 @@ const storage = multer.diskStorage({
   },
 });
 
-// Optional: validate file types
+// Multer setup
+const allowedExtensions = ['.png', '.jpg', '.jpeg', '.pdf', '.mp3', '.mp4', '.docx'];
 const upload = multer({
   storage,
   fileFilter: (req, file, cb) => {
-    const allowed = ['.png', '.jpg', '.jpeg', '.pdf', '.mp3', '.mp4', '.docx'];
     const ext = path.extname(file.originalname).toLowerCase();
-    if (!allowed.includes(ext)) {
-      return cb(new Error('File type not allowed'), false);
+    if (!allowedExtensions.includes(ext)) {
+      return cb(new Error(`Invalid file type! Allowed types: ${allowedExtensions.join(', ')}`));
     }
     cb(null, true);
   }
 });
 
-router.post('/upload', upload.single('file'), async (req, res) => {
-  try {
-    const { description, userId } = req.body;
+// Upload route using email
+router.post('/upload', (req, res) => {
+  upload.single('file')(req, res, async function(err) {
+    if (err) {
+      // Multer file type error or other upload error
+      return res.status(400).json({ success: false, msg: err.message });
+    }
 
-    const newEntry = new Locker({
-      userId,
-      fileName: req.file.filename,
-      originalName: req.file.originalname,
-      description,
-    });
+    try {
+      const { description, email } = req.body;
+      if (!email) return res.status(400).json({ success: false, msg: 'Email is required' });
+      if (!req.file) return res.status(400).json({ success: false, msg: 'No file selected' });
 
-    await newEntry.save();
-    res.json({ success: true, msg: 'File uploaded securely', entry: newEntry });
-  } catch (err) {
-    console.error('Upload Error:', err);
-    res.status(500).json({ success: false, msg: 'File upload failed' });
-  }
+      const newEntry = new Locker({
+        email,
+        fileName: req.file.filename,
+        originalName: req.file.originalname,
+        description,
+      });
+
+      await newEntry.save();
+      res.json({ success: true, msg: 'File uploaded successfully', entry: newEntry });
+    } catch (err) {
+      console.error('Upload Error:', err);
+      res.status(500).json({ success: false, msg: 'Server error. File upload failed.' });
+    }
+  });
 });
 
-// Get all documents by user ID
-router.get('/by-user/:userId', async (req, res) => {
+// Get documents by email
+router.get('/by-user-email', async (req, res) => {
   try {
-    const docs = await Locker.find({ userId: req.params.userId }).sort({ createdAt: -1 });
+    const email = req.query.email;
+    if (!email) return res.status(400).json({ msg: "Email is required" });
+
+    const docs = await Locker.find({ email }).sort({ uploadedAt: -1 });
     res.json(docs);
   } catch (err) {
     console.error('Fetch Error:', err);
     res.status(500).json({ msg: 'Failed to fetch documents' });
   }
+});
+
+// DELETE /api/locker/:id
+router.delete('/:id', async (req, res) => {
+	try {
+		const file = await Locker.findByIdAndDelete(req.params.id);
+		if (!file) return res.status(404).json({ success: false, msg: "File not found" });
+
+		// Delete the actual file from uploads folder
+		const filePath = path.join(__dirname, '../uploads', file.fileName);
+		if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+
+		res.json({ success: true, msg: "File deleted successfully" });
+	} catch (err) {
+		console.error(err);
+		res.status(500).json({ success: false, msg: "Server error. Could not delete file." });
+	}
 });
 
 module.exports = router;

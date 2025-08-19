@@ -79,4 +79,56 @@ Return only JSON in this format:
   }
 });
 
+router.post('/section-info', async (req, res) => {
+  const { text } = req.body; // Section number or name
+
+  const prompt = `
+You are a top-tier AI legal assistant.
+
+Task:
+Provide detailed information about the Indian law section "${text}" including:
+- Description of the section
+- Penalty
+- Classification (Cognizable / Non-Cognizable)
+- Relevant reference links
+
+Return only JSON in this format:
+{
+  "section": "Section 354 IPC",
+  "description": "Assault or criminal force on a woman...",
+  "penalty": "Up to 5 years imprisonment or fine",
+  "links": [
+    {"title": "Section 354 IPC Explanation", "url": "https://indiankanoon.org/doc/12345678/"}
+  ]
+}
+`;
+
+  try {
+    const response = await axios.post(LLAMA_API_URL, {
+      model: 'llama3-70b-8192',
+      messages: [
+        { role: 'system', content: 'You are an expert legal assistant for Indian criminal law.' },
+        { role: 'user', content: prompt }
+      ],
+      temperature: 0.3,
+      max_tokens: 1000
+    }, {
+      headers: {
+        'Authorization': `Bearer ${LLAMA_API_KEY}`,
+        'Content-Type': 'application/json'
+      }
+    });
+
+    let parsed;
+    try { parsed = JSON.parse(response.data.choices[0].message.content); } 
+    catch (e) { return res.status(500).json({ error: 'AI returned invalid format.' }); }
+
+    res.json(parsed);
+
+  } catch (err) {
+    console.error('Llama API Error:', err.response?.data || err.message);
+    res.status(500).json({ error: 'Could not fetch section information. Try again.' });
+  }
+});
+
 module.exports = router;

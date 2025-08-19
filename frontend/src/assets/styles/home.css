@@ -24,10 +24,18 @@
   color: #444;
 }
 
-.features {
+/* .features {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(250px, max-content));
   gap: 2rem;
+  justify-content: center; /* centers the last row */
+/* } */ */
+
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center; /* centers each row */
 }
 
 .feature-card {

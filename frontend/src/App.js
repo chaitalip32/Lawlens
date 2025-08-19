@@ -14,7 +14,6 @@ import FIRForm from "./pages/FIRForm";
 import SuccessPage from "./pages/SuccessPage";
 import TrackFIRStatus from "./pages/TrackFIRStatus";
 import DigitalLocker from "./pages/DigitalLocker";
-import MyLocker from "./pages/MyLocker";
 import MyFIRs from "./pages/MyFIRs";
 import LegalSuggest from "./pages/LegalSuggest";
 import KnowYourRights from "./pages/KnowYourRights";
@@ -98,14 +97,7 @@ function App() {
 						</Layout>
 					}
 				/>
-				<Route
-					path="/my-locker"
-					element={
-						<Layout>
-							<MyLocker />
-						</Layout>
-					}
-				/>
+			
 				<Route
 					path="/legal-suggest"
 					element={

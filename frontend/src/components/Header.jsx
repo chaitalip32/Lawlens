@@ -51,7 +51,7 @@ const Header = () => {
                     <p className="profile-email">{userEmail}</p>
                   </div>
                   <Link className="profile-link" to="/my-firs">📄 My FIRs</Link>
-                  <Link className="profile-link" to="/my-locker">📂 My Documents</Link>
+                  <Link className="profile-link" to="/digital-locker">📂 My Documents</Link>
                   <button className="logout-btn" onClick={handleLogout}>Logout</button>
                 </div>
               )}
